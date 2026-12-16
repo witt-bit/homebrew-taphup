@@ -1,19 +1,19 @@
 cask "openidea" do
-  version "0.1.43"
-  sha256 arm:   "4abcfc0d53acd9a9d70604e22f94ff60d2811897fc26fe21d2872bb52cac8dba",
-         intel: "032140de9faee375292c56c5cf63aba9270fe964a8377c561df897b9c990ac07"
+  version "0.1.60"
+  sha256 arm:   "a847be9905302e6ae6b6131ef33bca4115e02ff3e968fdb2d6d8824327c213ef",
+         intel: "f38a3d6c6ec546e8de6e767bf545229df4eadc7abda776bec0b6b9309f7847e0"
 
   # 上游按 aarch64 / x64 分别发布单架构 DMG，两包的 app 名与版本一致。
-  on_intel do
-    url "https://github.com/l0ng-ai/openidea/releases/download/v#{version}/OpenIDEA_#{version}_x64.dmg"
-  end
   on_arm do
     url "https://github.com/l0ng-ai/openidea/releases/download/v#{version}/OpenIDEA_#{version}_aarch64.dmg"
+  end
+  on_intel do
+    url "https://github.com/l0ng-ai/openidea/releases/download/v#{version}/OpenIDEA_#{version}_x64.dmg"
   end
 
   name "OpenIDEA"
   desc "AI-ready IDE rebuilt in Rust with IntelliJ IDEA-style keymap"
-  homepage "https://openidea.sh"
+  homepage "https://openidea.sh/"
 
   livecheck do
     url :url
@@ -22,9 +22,8 @@ cask "openidea" do
 
   # 应用通过自带的 Tauri updater 更新，声明后 brew upgrade 不会与之冲突。
   auto_updates true
-
-  # 应用自身 LSMinimumSystemVersion 为 11.0（Big Sur）。
-  depends_on macos: :big_sur
+  # 应用自身 LSMinimumSystemVersion 为 11.0（Big Sur），要求最低 macOS 版本。
+  depends_on :macos
 
   app "OpenIDEA.app"
 

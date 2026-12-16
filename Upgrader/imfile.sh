@@ -20,7 +20,8 @@ COMMIT=0
 PUSH=0
 VERSION=""
 
-usage() {
+usage()
+{
   cat <<EOF
 Usage: $0 [version] [--commit] [--push]
   --commit   create branch and commit changes locally (branch name: update/imfile-VERSION-TIMESTAMP)
@@ -30,9 +31,10 @@ EOF
 }
 
 # parse args
-while [[ $# -gt 0 ]]; do
+while [[ $# -gt 0 ]]
+do
   case "$1" in
-    --help|-h)
+    --help | -h)
       usage
       exit 0
       ;;
@@ -44,13 +46,14 @@ while [[ $# -gt 0 ]]; do
       PUSH=1
       shift
       ;;
-    --* )
+    --*)
       echo "Unknown option: $1" >&2
       usage
       exit 1
       ;;
     *)
-      if [[ -z "$VERSION" ]]; then
+      if [[ -z "${VERSION}" ]]
+      then
         VERSION="$1"
         shift
       else
@@ -63,9 +66,11 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Determine helper for sha256
-if command -v shasum >/dev/null 2>&1; then
+if command -v shasum >/dev/null 2>&1
+then
   SHASUM_CMD="shasum -a 256"
-elif command -v sha256sum >/dev/null 2>&1; then
+elif command -v sha256sum >/dev/null 2>&1
+then
   SHASUM_CMD="sha256sum"
 else
   echo "Require shasum or sha256sum in PATH" >&2
@@ -73,15 +78,18 @@ else
 fi
 
 # get latest tag if version not provided
-if [[ -z "$VERSION" ]]; then
+if [[ -z "${VERSION}" ]]
+then
   echo "Fetching latest release tag from upstream..."
   api="https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest"
-  if ! command -v jq >/dev/null 2>&1; then
+  if ! command -v jq >/dev/null 2>&1
+  then
     echo "jq is required to parse JSON. Please install jq." >&2
     exit 1
   fi
   TAG="$(curl -sL "${api}" | jq -r .tag_name)"
-  if [[ -z "$TAG" || "$TAG" == "null" ]]; then
+  if [[ -z "${TAG}" || "${TAG}" == "null" ]]
+  then
     echo "Failed to fetch latest tag" >&2
     exit 1
   fi
@@ -108,12 +116,13 @@ curl -fL -o "${TMPDIR}/${ARM_NAME}" "${ARM_URL}"
 set +x
 
 echo "Computing sha256 sums..."
-INTEL_SHA="$($SHASUM_CMD "${TMPDIR}/${INTEL_NAME}" | awk '{print $1}')"
-ARM_SHA="$($SHASUM_CMD "${TMPDIR}/${ARM_NAME}" | awk '{print $1}')"
+INTEL_SHA="$(${SHASUM_CMD} "${TMPDIR}/${INTEL_NAME}" | awk '{print $1}')"
+ARM_SHA="$(${SHASUM_CMD} "${TMPDIR}/${ARM_NAME}" | awk '{print $1}')"
 echo "intel: ${INTEL_SHA}"
 echo "arm  : ${ARM_SHA}"
 
-if [[ ! -f "${CASK_PATH}" ]]; then
+if [[ ! -f "${CASK_PATH}" ]]
+then
   echo "Cask file not found at ${CASK_PATH}" >&2
   exit 1
 fi
@@ -125,10 +134,12 @@ echo "Updating version in ${CASK_PATH}..."
 perl -0777 -pe "s/version\\s+\"[^\"]+\"/version \"${VERSION}\"/s" -i "${CASK_PATH}"
 
 echo "Updating sha256 block in ${CASK_PATH}..."
-if grep -qE 'sha256\s+:no_check' "${CASK_PATH}"; then
+if grep -qE 'sha256\s+:no_check' "${CASK_PATH}"
+then
   perl -0777 -pe "s/sha256\\s+:no_check/sha256 arm:   \"${ARM_SHA}\",\\n         intel: \"${INTEL_SHA}\"/s" -i "${CASK_PATH}"
 else
-  if perl -0777 -ne 'print if /sha256\s+arm:/s' "${CASK_PATH}" >/dev/null 2>&1; then
+  if perl -0777 -ne 'print if /sha256\s+arm:/s' "${CASK_PATH}" >/dev/null 2>&1
+  then
     perl -0777 -pe "s/sha256\\s+arm:\\s+\"[^\"]+\",\\s*intel:\\s+\"[^\"]+\"/sha256 arm:   \"${ARM_SHA}\",\\n         intel: \"${INTEL_SHA}\"/s" -i "${CASK_PATH}"
   else
     perl -0777 -pe "s/(version\\s+\"${VERSION}\"\\s*\\n)/\$1  sha256 arm:   \"${ARM_SHA}\",\\n         intel: \"${INTEL_SHA}\"\\n/s" -i "${CASK_PATH}"
@@ -136,8 +147,10 @@ else
 fi
 
 echo "Updated ${CASK_PATH} — please review changes: git diff -- ${CASK_PATH}"
-if [[ $COMMIT -eq 1 ]]; then
-  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+if [[ ${COMMIT} -eq 1 ]]
+then
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1
+  then
     echo "Not inside a git repository — cannot commit automatically." >&2
     exit 1
   fi
@@ -146,7 +159,8 @@ if [[ $COMMIT -eq 1 ]]; then
   git add "${CASK_PATH}"
   git commit -m "imfile: update to ${VERSION} (update sha256)"
   echo "Committed on branch ${BRANCH}."
-  if [[ $PUSH -eq 1 ]]; then
+  if [[ ${PUSH} -eq 1 ]]
+  then
     git push -u origin "${BRANCH}"
     echo "Branch pushed to origin/${BRANCH}."
     echo "You can now create a PR from the pushed branch, or use: gh pr create"

@@ -3,21 +3,23 @@ cask "tiny-rdm" do
   sha256 arm:   "aaebc58a1f97505743bf05f2ab1cfc5e7c3e5841d90266ad836eaab74435f1a3",
          intel: "3d8e61fa474ae50b61e41a623841fcdd7629615fa105758f2840fff75fe857ad"
 
-  on_intel do
-    url "https://github.com/tiny-craft/tiny-rdm/releases/download/v#{version}/TinyRDM_#{version}_mac_intel.dmg"
-  end
   on_arm do
     url "https://github.com/tiny-craft/tiny-rdm/releases/download/v#{version}/TinyRDM_#{version}_mac_arm64.dmg"
   end
+  on_intel do
+    url "https://github.com/tiny-craft/tiny-rdm/releases/download/v#{version}/TinyRDM_#{version}_mac_intel.dmg"
+  end
 
   name "Tiny RDM"
-  desc "A lightweight Redis desktop manager"
+  desc "Lightweight Redis desktop manager"
   homepage "https://redis.tinycraft.cc/zh/"
 
   livecheck do
     url :url
     strategy :github_latest
   end
+
+  depends_on :macos
 
   app "Tiny RDM.app"
 

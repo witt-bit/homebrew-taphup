@@ -5,12 +5,12 @@ cask "xw-screenshot" do
   on_arm do
     # sha256 "7a849967c7bcc9cd57bb0429955c9a0f83c43db07e12237b5783ab7e016a5067"
 
-    url "https://ai-search-static.dangbei.net/ai-screenshot-updates/xw-screenshot_aarch64.dmg", verified: "ai-search-static.dangbei.net"
+    url "https://ai-search-static.dangbei.net/ai-screenshot-updates/xw-screenshot_aarch64.dmg"
   end
   on_intel do
     # sha256 "313adf294fd7cf6c107b0a6ee865fc2cc30ebc1d522e38746500a3b83e593335"
 
-    url "https://ai-search-static.dangbei.net/ai-screenshot-updates/xw-screenshot_x64.dmg", verified: "ai-search-static.dangbei.net"
+    url "https://ai-search-static.dangbei.net/ai-screenshot-updates/xw-screenshot_x64.dmg"
   end
 
   name "XW Screenshot"
@@ -24,6 +24,8 @@ cask "xw-screenshot" do
   end
 
   auto_updates true
+  depends_on :macos
+
   app "小旺AI截图.app"
   binary "#{appdir}/小旺AI截图.app/Contents/MacOS/wang-screenshot", target: "xw-screenshot"
 

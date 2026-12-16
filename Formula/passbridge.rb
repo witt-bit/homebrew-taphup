@@ -1,17 +1,22 @@
 class Passbridge < Formula
   desc "Autofill iCloud Passwords in Chromium browsers"
   homepage "https://github.com/MehdiMamas/passbridge"
-  url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.31/passbridge.zip"
-  sha256 "5778e6f7fa621dc6d18414aec28ab386316eefe44beb736ab80ad656cf6cff4f"
+  url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.34/passbridge.zip"
+  sha256 "a56ab42e51cf41dff14ce174c4715e01f024be4791d4b41a9c45c45266698f2d"
   license "GPL-3.0-only"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   depends_on :macos
 
   # The helper ships as a second asset. passbridge-updater.py is deliberately left out: this formula
   # owns updates, so the extension must not replace its own files behind Homebrew's back.
   resource "helper" do
-    url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.31/passbridge-macos-helper.zip"
-    sha256 "ca87e86cebe42abd03432aa91cef328f3bf28411eb8e996dd7f8ccc5404e0822"
+    url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.34/passbridge-macos-helper.zip"
+    sha256 "97cfa7c49558332ab2b9e68eb89ad70d79ba247e27ff84a6d4e882657da88532"
   end
 
   def install
@@ -31,68 +36,27 @@ class Passbridge < Formula
     # each install. Homebrew's Pathname#write will not replace a file, hence File.write.
     File.write((ext/"managed.json").to_s, '{ "managed": true }')
 
-    install_helper
-    install_setup
-  end
-
-  # the extension lives outside the keg so the browser keeps a stable path, so removing
-  # the keg alone would leave it behind
-  def uninstall
-    installed = var/"passbridge"
-    rm_r installed if installed.exist?
-  end
-
-  def install_helper
     # staged with an explicit target: the zip holds one top-level folder and a bare block
     # would leave us guessing which directory Homebrew landed us in
     staged = buildpath/"helper-stage"
     resource("helper").stage(staged)
     # Homebrew strips a lone top-level folder while staging, so the scripts may sit either way
-    root = (staged/"passbridge-macos-helper").directory? ? staged/"passbridge-macos-helper" : staged
+    root = if (staged/"passbridge-macos-helper").directory?
+      staged/"passbridge-macos-helper"
+    else
+      staged
+    end
     odie("The helper zip no longer holds the helper scripts.") unless (root/"passbridge-policy.py").exist?
 
     (libexec/"helper").install root/"passbridge-policy.py",
                                 root/"passbridge-agent.py",
                                 root/"passbridge-agent-cli.py"
     chmod 0755, (libexec/"helper").children
-  end
 
-  def install_setup
     # the agent's command-line client is meant to be typed, not path-ed
     bin.install_symlink (libexec/"helper/passbridge-agent-cli.py") => "passbridge-agent"
 
-    (libexec/"passbridge-setup").write setup_script
-    chmod 0755, libexec/"passbridge-setup"
-    bin.install_symlink libexec/"passbridge-setup"
-
-    # No post_install_steps: Homebrew sandboxes post-install with deny_read_home, so a formula
-    # cannot write the native messaging manifests into ~/Library. The caveats run the command once.
-  end
-
-  def caveats
-    <<~EOS
-      Run this once:
-
-        #{opt_bin}/passbridge-setup
-
-      Then, in each browser it opens:
-
-        1. Turn on Developer mode
-        2. Click "Load unpacked"
-        3. Pick ~/Library/Application Support/PassBridge/extension
-
-      Homebrew cannot write into ~/Library and Chromium discards extension entries it did not
-      write itself, so the extension is loaded by hand once. The browser keeps it afterwards.
-
-      Disable Apple's iCloud Passwords extension: it uses the same extension id as PassBridge.
-
-      Updates come from `brew upgrade passbridge`. Do not re-run the setup command after one.
-    EOS
-  end
-
-  def setup_script
-    # Single-quoted heredoc: nothing here is interpolated, the script locates itself at run time.
-    <<~'PY'
+    (libexec/"passbridge-setup").write <<~'PY'
       #!/usr/bin/python3
       # Register PassBridge's native messaging hosts and report whether the unpacked extension is loaded.
       # Safe to re-run; does nothing destructive. Lives in the Cellar, so it imports only the stdlib.
@@ -398,6 +362,11 @@ class Passbridge < Formula
       if __name__ == "__main__":
           sys.exit(main())
     PY
+    chmod 0755, libexec/"passbridge-setup"
+    bin.install_symlink libexec/"passbridge-setup"
+
+    # No post_install_steps: Homebrew sandboxes post-install with deny_read_home, so a formula
+    # cannot write the native messaging manifests into ~/Library. The caveats run the command once.
   end
 
   test do

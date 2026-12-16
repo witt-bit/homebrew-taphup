@@ -3,16 +3,15 @@ cask "todesk" do
   sha256 :no_check
 
   url "https://www.todesk.com/download.html" # 占位用
-
   name "ToDesk"
   desc "个人版远程控制软件"
   homepage "https://www.todesk.com/"
 
   installer script: {
     executable: "/bin/bash",
-    args: [
+    args:       [
       "-c",
-      <<~EOS
+      <<~EOS,
         set -e
         TMP_PKG="/tmp/ToDesk.pkg"
         /usr/bin/env wget \
@@ -23,7 +22,7 @@ cask "todesk" do
 
         sudo installer -pkg "$TMP_PKG" -target /
       EOS
-    ]
+    ],
   }
 
   uninstall pkgutil: "com.youqu.todesk.mac",

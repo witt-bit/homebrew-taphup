@@ -6,7 +6,7 @@ cask "font-monaco-nerd-font-ligatures" do
       branch:    "main",
       only_path: "fonts-liga-nerd"
   name "Monaco Nerd Font Ligatures"
-  desc "Monaco Nerd Font with Ligature."
+  desc "Monaco Nerd Font with Ligature"
   homepage "https://github.com/RooobinYe/monaco-nerd-font-liga"
 
   font "LigaMonacoNerdFont-Bold.ttf"
@@ -14,5 +14,5 @@ cask "font-monaco-nerd-font-ligatures" do
   font "LigaMonacoNerdFont-Italic.ttf"
   font "LigaMonacoNerdFont-Regular.ttf"
 
-  # No zap stanza required
+  zap :not_required
 end

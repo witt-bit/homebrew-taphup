@@ -1,23 +1,25 @@
 cask "imfile" do
-  version "2.0.5"
-  sha256 arm:   "df792e55bfeae23679ba0bb1b53b9857067b91eaf0329dfe7e4c58372f2af88c",
-         intel: "e7abf89f4e782963ee8423a36e819b00e10ff319fd7980246ca91976f5c21838"
+  version "2.3.5"
+  sha256 arm:   "e74ab2f41b1cbbc313b73b2f6cfb0ccb0f565ed4d9c7a824c925ea9c7b6e1ed6",
+         intel: "eb5c5bc4a20ffe90f3a51e8ba6f32307569f99dfd5d0b7244cf67b8f232fc20b"
 
+  on_arm do
+    url "https://github.com/imfile-io/imfile-desktop/releases/download/v#{version}/imFile-#{version}-arm64.dmg"
+  end
   on_intel do
     url "https://github.com/imfile-io/imfile-desktop/releases/download/v#{version}/imFile-#{version}.dmg"
   end
-  on_arm do
-    url "https://github.com/imfile-io/imfile-deop/releases/download/v#{version}/imFile-#{version}-arm64.dmg"
-  end
 
   name "imFile"
-  desc "A feature-rich download manager"
+  desc "Feature-rich download manager"
   homepage "https://github.com/imfile-io/imfile-desktop"
 
   livecheck do
     url :url
     strategy :github_latest
   end
+
+  depends_on :macos
 
   app "imFile.app"
 

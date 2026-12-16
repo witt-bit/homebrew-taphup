@@ -2,8 +2,8 @@ class Macfanpro < Formula
   desc "Apple Silicon fan control with English and Chinese menu bar app"
   homepage "https://github.com/macfanpro/macfanpro"
   url "https://github.com/macfanpro/macfanpro.git",
-      tag: "v0.2.3.19",
-      revision: "cab2c7715e65f2cfc6112881243cb0db7ec799e8"
+      tag:      "v0.2.3.68",
+      revision: "426202ef62a3c77a63b1555765188deb50877cbc"
   license "MIT"
   version_scheme 1
 
@@ -60,7 +60,7 @@ class Macfanpro < Formula
 
     bundle_id = shell_output(
       "/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' " \
-      "#{app}/Contents/Info.plist"
+      "#{app}/Contents/Info.plist",
     ).strip
 
     assert_equal "io.github.macfanpro.app", bundle_id

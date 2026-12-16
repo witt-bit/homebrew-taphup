@@ -1,10 +1,10 @@
 cask "font-monaco-nerd-font" do
-  version "0.2.1"
-  sha256 "b28f08eb0c921278a08cabd5cf72616ba8c1d354a0c79a62db864a5578194e60"
+  version "1.1.0"
+  sha256 "8fe12ea548e81b216698a645f450506534cfab6279fcd9fb89a9ec21a41038ae"
 
   url "https://github.com/thep0y/monaco-nerd-font/releases/download/v#{version}/MonacoNerdFont.zip"
   name "Monaco Nerd Font"
-  desc "This font is modified from Monaco.ttf extracted from macOS Ventura, with bold, italic, and bold italic added"
+  desc "Monaco font with Nerd Font icons (bold and italic variants)"
   homepage "https://github.com/thep0y/monaco-nerd-font"
 
   livecheck do
@@ -12,9 +12,10 @@ cask "font-monaco-nerd-font" do
     strategy :github_latest
   end
 
-  font "MonacoNerdFont-Regular.ttf"
-  font "MonacoNerdFont-Italic.ttf"
   font "MonacoNerdFont-Bold.ttf"
   font "MonacoNerdFont-BoldItalic.ttf"
-  # No zap stanza required
+  font "MonacoNerdFont-Italic.ttf"
+  font "MonacoNerdFont-Regular.ttf"
+
+  zap :not_required
 end
