@@ -3,6 +3,7 @@
 # Usage: ./Upgrader/clash-mac.sh [version] [--commit] [--push]
 # Requirements: git, curl, jq, shasum (or sha256sum/openssl), mktemp, perl
 set -euo pipefail
+shopt -s inherit_errexit
 
 REPO_OWNER="666OS"
 REPO_NAME="ClashMac"
@@ -57,9 +58,7 @@ do
   esac
 done
 
-command_exists() { command -v "$1" >/dev/null 2>&1; }
-
-if ! command_exists curl || ! command_exists jq || ! command_exists perl
+if ! command -v curl >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v perl >/dev/null 2>&1
 then
   echo "Required command missing: curl, jq, perl are required." >&2
   exit 1
