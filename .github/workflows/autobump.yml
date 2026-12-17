@@ -39,7 +39,11 @@ concurrency:
 jobs:
   autobump:
     name: bump ${{ matrix.cask }}
-    runs-on: macos-15
+    # 用 Intel 池而不是默认的 arm64 池：后者容量紧张，调度任务曾排队
+    # 15 分钟仍拿不到 runner 被 GitHub 取消（"not acquired by Runner"）。
+    # bump-cask-pr 通过下载各架构产物算 sha256，与 runner 架构无关。
+    runs-on: macos-15-intel
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
