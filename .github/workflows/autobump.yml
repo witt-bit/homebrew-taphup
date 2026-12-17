@@ -49,14 +49,19 @@ jobs:
       matrix:
         cask:
           - openidea
-          # 下面这些同样来自 GitHub Releases，确认各自的 livecheck 能解析版本后
-          # 再逐个解除注释：
-          # - clash-mac
-          # - imfile
-          # - smart-fan
-          # - tiny-rdm
-          # - ecopaste-pro
-          # - font-monaco-nerd-font
+          # 下面这些同样来自 GitHub Releases，已用 `brew bump-cask-pr --dry-run`
+          # 逐个验证过能正常下载并重算 sha256：
+          - clash-mac
+          - imfile
+          - tiny-rdm
+          - ecopaste-pro
+          - font-monaco-nerd-font
+          - smart-fan
+          # 未加入：
+          # - font-monaco-nerd-font-ligatures：version :latest，上游只推 git 分支
+          # - todesk：livecheck 无法解析版本（unversioned）
+          # - xw-screenshot：下载地址不含版本号且 sha256 :no_check，
+          #   自动 bump 只会改 version 那一行，起不到校验作用
     steps:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
