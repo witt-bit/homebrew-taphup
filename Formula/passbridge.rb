@@ -85,6 +85,7 @@ class Passbridge < Formula
           "Google/Chrome Canary": ("Google Chrome Canary", "com.google.Chrome.canary", "Chrome Canary"),
           "Microsoft Edge": ("Microsoft Edge", "com.microsoft.Edge", "Microsoft Edge"),
           "Chromium": ("Chromium", "org.chromium.Chromium", "Chromium"),
+          "Citro Labs/ego lite": ("ego lite", "com.citrolabs.ego.lite", "ego lite"),
           "Arc/User Data": ("Arc", "company.thebrowser.Browser", "Arc"),
           "Vivaldi": ("Vivaldi", "com.vivaldi.Vivaldi", "Vivaldi"),
           "BraveSoftware/Brave-Browser": ("Brave Browser", "com.brave.Browser", "Brave"),
