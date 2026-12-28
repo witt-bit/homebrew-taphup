@@ -1,8 +1,8 @@
 class Passbridge < Formula
   desc "Autofill iCloud Passwords in Chromium browsers"
   homepage "https://github.com/MehdiMamas/passbridge"
-  url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.34/passbridge.zip"
-  sha256 "a56ab42e51cf41dff14ce174c4715e01f024be4791d4b41a9c45c45266698f2d"
+  url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.36/passbridge.zip"
+  sha256 "915a5de628d7f58abab46d74566282d6d489e459b3b83a7aee8cf1ce0ba1265e"
   license "GPL-3.0-only"
 
   livecheck do
@@ -15,8 +15,8 @@ class Passbridge < Formula
   # The helper ships as a second asset. passbridge-updater.py is deliberately left out: this formula
   # owns updates, so the extension must not replace its own files behind Homebrew's back.
   resource "helper" do
-    url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.34/passbridge-macos-helper.zip"
-    sha256 "97cfa7c49558332ab2b9e68eb89ad70d79ba247e27ff84a6d4e882657da88532"
+    url "https://github.com/MehdiMamas/passbridge/releases/download/v1.4.36/passbridge-macos-helper.zip"
+    sha256 "9dd4920aacb99a8093d350b838904b0590d49150bad52de7591a52614a2f5fe9"
   end
 
   def install

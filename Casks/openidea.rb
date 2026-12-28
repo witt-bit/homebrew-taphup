@@ -1,7 +1,7 @@
 cask "openidea" do
-  version "0.1.60"
-  sha256 arm:   "a847be9905302e6ae6b6131ef33bca4115e02ff3e968fdb2d6d8824327c213ef",
-         intel: "f38a3d6c6ec546e8de6e767bf545229df4eadc7abda776bec0b6b9309f7847e0"
+  version "0.1.63"
+  sha256 arm:   "7efab6afa02dede5c2c5fde85a47ebe4a9d9a124d2a8df16042b94bd9c30850b",
+         intel: "772917efa1bc6a70b3a52a5b4ebe75f4ff5d0178c11b93888ab0d1069873b13f"
 
   # 上游按 aarch64 / x64 分别发布单架构 DMG，两包的 app 名与版本一致。
   on_arm do
